@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusGraph Swarm Orchestrator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css?v=14">
+    <script src="https://unpkg.com/three@0.136.0/build/three.min.js"></script>
+    <script src="https://unpkg.com/three-spritetext@1.6.5/dist/three-spritetext.min.js"></script>
+    <script src="https://unpkg.com/3d-force-graph@1.70.10/dist/3d-force-graph.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <div id="agent-huds-container" class="agent-huds-container"></div>
+        
+        <!-- Floating HUD Navbar -->
+        <aside class="hud-navbar glass">
+            <div class="logo-area" style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 20px;">
+                <div class="logo">NexusGraph<span class="dot">.</span></div>
+                <button id="lang-toggle" class="lang-toggle">EN</button>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" id="node-search" placeholder="Search function/class..." data-en="Search function/class..." data-id="Cari fungsi/kelas..." />
+                <button id="search-btn">Go</button>
+            </div>
+            
+            <div class="stats" id="stats-panel">Loading stats...</div>
+            <div class="legend">
+                <h4 data-en="Legend" data-id="Legenda">Legend</h4>
+                <div class="legend-item"><span class="color-box mod"></span> <span class="trans" data-en="Module" data-id="Modul">Module</span></div>
+                <div class="legend-item"><span class="color-box cls"></span> <span class="trans" data-en="Class" data-id="Kelas">Class</span></div>
+                <div class="legend-item"><span class="color-box func"></span> <span class="trans" data-en="Function" data-id="Fungsi">Function</span></div>
+            </div>
+        </aside>
+
+        <!-- Left: Roster Sidebar -->
+        <aside class="roster-panel glass">
+            <h3 class="trans" data-en="Swarm Roster" data-id="Daftar Agen">Swarm Roster</h3>
+            <div id="agent-list">
+                <!-- Agents injected here -->
+            </div>
+            <div class="spawn-controls">
+                <input type="text" id="agent-name" placeholder="Agent Name (e.g. Agent1)" data-en="Agent Name (e.g. Agent1)" data-id="Nama Agen (misal: Agent1)">
+                <select id="agent-type">
+                    <option value="claude">Claude Code</option>
+                    <option value="agy">Antigravity CLI</option>
+                </select>
+                <button id="spawn-btn" class="trans" data-en="Spawn Isolated Agent" data-id="Panggil Agen Terisolasi">Spawn Isolated Agent</button>
+            </div>
+        </aside>
+
+        <!-- Bottom: Synergy Terminal -->
+        <div class="synergy-terminal glass">
+            <div class="terminal-header trans" data-en="Multi-Agent Command Terminal" data-id="Terminal Komando Multi-Agen">Multi-Agent Command Terminal</div>
+            <div class="terminal-log" id="terminal-log">
+                <div class="log-line"><span style="color:#888">[SYSTEM]</span> Swarm Orchestrator Online.</div>
+            </div>
+            <div class="terminal-input">
+                <span class="prompt-char">$</span>
+                <input type="text" id="terminal-prompt" placeholder="Command the Swarm..." data-en="Command the Swarm..." data-id="Berikan perintah kepada Swarm...">
+            </div>
+        </div>
+
+        <!-- Main Graph Area -->
+        <main class="graph-container">
+            <div id="network-canvas"></div>
+        </main>
+
+        <!-- Context Panel (Drawer) -->
+        <aside class="context-panel glass" id="context-panel">
+            <div class="panel-header">
+                <h3 id="panel-title" class="trans" data-en="Select a Node" data-id="Pilih sebuah Node">Select a Node</h3>
+                <span class="badge" id="panel-badge"></span>
+            </div>
+            <div class="panel-meta" id="panel-meta">File: -</div>
+            
+            <div class="health-box">
+                <div class="health-score" id="panel-health-score">100%</div>
+                <div class="health-label trans" data-en="Health Score" data-id="Skor Kesehatan">Health Score</div>
+            </div>
+            
+            <div class="ai-insight">
+                <div class="ai-header">✨ <span class="trans" data-en="AI Copilot Insight" data-id="Wawasan AI Copilot">AI Copilot Insight</span></div>
+                <div id="panel-insight" class="trans" data-en="Analyzing..." data-id="Menganalisis...">Analyzing...</div>
+            </div>
+            
+            <div class="panel-impact" id="panel-impact"><span class="trans" data-en="Impact Radius:" data-id="Radius Dampak:">Impact Radius:</span> 0 downstream entities</div>
+            
+            <div class="code-editor">
+                <div class="editor-header">
+                    <span class="trans" data-en="Source Code" data-id="Kode Sumber">Source Code</span>
+                </div>
+                <pre><code id="panel-code">// Click a node to view code</code></pre>
+            </div>
+        </aside>
+    </div>
+    <script src="/static/app.js?v=11"></script>
+</body>
+</html>
