@@ -200,7 +200,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         div.className = 'log-line';
         div.innerHTML = `<span style="color:${data.color}; font-weight:bold;">[${data.agent}]</span> ${data.message}`;
         logBox.appendChild(div);
-        logBox.scrollTop = logBox.scrollHeight;
+        logBox.scrollTo({ top: logBox.scrollHeight, behavior: 'smooth' });
         
         // Append to specific agent HUD if it exists and is not SYSTEM
         if (data.agent !== 'SYSTEM' && data.agent !== 'USER') {
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 hudDiv.className = 'hud-log-line';
                 hudDiv.innerText = data.message;
                 hudLog.appendChild(hudDiv);
-                hudLog.scrollTop = hudLog.scrollHeight;
+                hudLog.scrollTo({ top: hudLog.scrollHeight, behavior: 'smooth' });
             }
         }
     });
